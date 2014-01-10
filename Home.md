@@ -2,6 +2,8 @@ Welcome to the buxton wiki!
 
 Throwing my design for non blocking here for review, sorry not man page form yet but perhaps some scribbles eventually for example code. Note this is what I consider to be for v1, improvements will of course be added but this outlines how to get our requirements for v1 satisfied. Comment in line, maybe in red =).
 
+(Note branch dbusify will be the place to be to check in on my changes, almost have the first stage complete)
+
 Nonblocking switch stages:
 
 1) Client via libbuxton sends msgid in message, server replies with the same msgid in its response. This will be a new u64bit value in front of the payload.
