@@ -9,7 +9,7 @@ Nonblocking switch stages:
 1) Client via libbuxton sends msgid in message, server replies with the same msgid in its response. This will be a new u64bit value in front of the payload.
 
 2) Daemon function return will be the following:
-* (un)set_value, (un)set_label, unregister_notification - BuxtonControlMessage=status, data[0]=indicator
+* (un)set_value, (un)set_label, unregister_notification - BuxtonControlMessage=status, data[0]=indicator, data[1]=key
 * get, get_label - BuxtonControlMessage=status, data[0]=indicator, data[1]=key, optional data[2]=value
 * register_notification - BuxtonControlMessage=status, data[0]=indicator, data[1]=key
 * notify - BuxtonControlMessage=notify, data[0]=key, data[1]=old_value, data[2]=new_value
