@@ -1,5 +1,8 @@
 Welcome to the buxton wiki!
 
+Other pages on this wiki include:
+* [Smack TODO](Smack-TODO)
+
 So this is turning into my scratch page for ideas. Things I'm thinking about:
 
 Rework internal structure. Having two convenience libraries, libserver and libshared (names can be changed of course =P) with libshared being a short of catchall and libserver being daemon and buxtonctl --direct specific.
