@@ -1,7 +1,7 @@
 Welcome to the buxton wiki!
 
 Other pages on this wiki include:
-* [Smack TODO](Smack-TODO)
+* [[Smack TODO|Smack-TODO]]
 
 So this is turning into my scratch page for ideas. Things I'm thinking about:
 
