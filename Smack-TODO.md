@@ -4,14 +4,14 @@
 
 * Add API for unset_label. Details: Useful for packages that want to leave behind "owned" keys upon uninstall, so they "disown" the keys by unsetting the label on these keys, and buxton will assign a new label for each key, inherited from their respective group labels.
 
-* Correct Smack checks for create group. Details: See above discussion for set_label; "create group" is synonymous with set_label from the client's POV, so the same checks apply/do not apply.
+* ~~Correct Smack checks for create group. Details: See above discussion for set_label; "create group" is synonymous with set_label from the client's POV, so the same checks apply/do not apply.~~ (Covered by set_label API item)
 
 * Correct Smack checks for set_value. Details: Mostly complete, but need to first check write access on the key's group before proceeding with further Smack checks. As a side effect, the check will also enforce the group-must-exist-before-the-key rule :) We also need feedback from the Smack team about whether "transmute" should be the default behavior for Buxton, or not. Some use cases that William and I discussed sound like transmute would make maintenance easier, but it's more complex and there might be more gotchas involved (also, the Smack hash table would need to include the "t" flag, etc.). We can use some clarification on expected use cases for "transmute" as it could apply to Buxton groups, whether it makes sense for Buxton, etc.
 
-* Correct Smack checks on get_value (no layer). Details: Mostly implemented, but untested, because backend.[ch] need to be split out of libbuxton-shared, hopefully into a new convenience library, to prevent libbuxton-shared from linking against libbuxton-security (nonsensical). Once the libraries are split, hopefully for the final time before 1.0, then implementation can be finalized. Also, simplify code in buxton_direct_get_value() so that we don't need a final buxton_direct_get_value_for_layer() call on the return; we can instead cache the BuxtonData (variable "d") in a separate variable when required, and return it if it's non-NULL, else false.
+* Clean up logic in direct_get_value to avoid multiple Smack checks for the target layer. Details: Simplify code in buxton_direct_get_value() so that we don't need a final buxton_direct_get_value_for_layer() call on the return; we can instead cache the BuxtonData (variable "d") in a separate variable when required, and return it if it's non-NULL, else false.
 
 * Smack support for notifications. Details: Might not be needed after all, because individual notifications call get_value... Need to verify and validate.
 
 * Smack support for list keys (by group, layer and all, also be able to display their associated labels). Details: Simple read checks for keys in a group, or keys in groups in layers. Might need some adjustment with the way BuxtonArrays are handled by the daemon, backend, etc. (copying parts of the array, maybe?).
 
-* Adding a root requirement for setting extended attributes to allow more Smack testing in make check. Details: Not needed in v1, maybe not at all, as long as we cover all Smack rule combinations we care about. Also, this is problematic to support on non-Smack-enabled systems.
+* ~~Adding a root requirement for setting extended attributes to allow more Smack testing in make check. Details: Not needed in v1, maybe not at all, as long as we cover all Smack rule combinations we care about. Also, this is problematic to support on non-Smack-enabled systems.~~ (Not needed for 1.0)
