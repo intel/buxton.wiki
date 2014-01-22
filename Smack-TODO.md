@@ -1,3 +1,5 @@
+This list contains _most_ of the remaining issues related to Smack integration in Buxton. These need to be fixed before 1.0.
+
 * Remove "label" field from BuxtonData and treat it as a separate item in the array. Details: The way we are currently handling labels internally in Buxton is really hairy. We should refactor this so that BuxtonDatas do not contain the "label" field, since most clients will/should not care about labels (only privileged clients should care about them, and these won't be common).
 
 * Add API for set_label separate from set_value (unset will work the same as both must be removed at the same time). Details: Need to separate because set_label does not require access checks. Instead it requires a UID and/or CAP_MAC_OVERRIDE/ADMIN check on the client (for system layers), and no checks at all for user layers. set_value requires full access checks, and these are mostly implemented already.
