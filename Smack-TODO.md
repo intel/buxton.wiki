@@ -17,3 +17,5 @@ This list contains _most_ of the remaining issues related to Smack integration i
 * Smack support for list keys (by group, layer and all, also be able to display their associated labels). Details: Simple read checks for keys in a group, or keys in groups in layers. Might need some adjustment with the way BuxtonArrays are handled by the daemon, backend, etc. (copying parts of the array, maybe?).
 
 * ~~Adding a root requirement for setting extended attributes to allow more Smack testing in make check. Details: Not needed in v1, maybe not at all, as long as we cover all Smack rule combinations we care about. Also, this is problematic to support on non-Smack-enabled systems.~~ (Not needed for 1.0)
+
+* Add more coverage tests to test/check_smack.c. The big gaps are the inotify test for test/test.load2 and more tests that exercise the rules with "_" subject, and possibly a "User" subject so that the test suite can be run as an unprivileged user in Tizen 3.0.
