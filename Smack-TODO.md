@@ -6,7 +6,7 @@ This list contains _most_ of the remaining issues related to Smack integration i
 
 * Add API for set_label separate from set_value (unset will work the same as both must be removed at the same time). Details: Need to separate because set_label does not require access checks. Instead it requires a UID and/or CAP_MAC_OVERRIDE/ADMIN check on the client (for system layers), and no checks at all for user layers. More specifically, set_label for user layers will ignore the label value and instead a group/key will be created with the client's label. This is appropriate because (a) the client is likely unprivileged, and (b) unprivileged clients don't care about Smack labels. It might be smart to implement a "create-group" buxtonctl subcommand that accepts an optional label that privileged clients can pass.
 
-   * There would be a race in checking CAP_MAC_\*, so for now set_label will check for UID==0. Also, most services running with UID 0 will have CAP_MAC_\*, and most non-root services will not, so the UID==0 check will provide most coverage. Need to think of a race-free way to properly check capabilities of clients.
+   * There would be a race in checking CAP_MAC_\*, so for now set_label will check for UID==0. Also, most services running with UID 0 will have CAP_MAC_\*, and most non-root services will not, so the UID==0 check will provide most coverage. Need to think of a race-free way to properly check capabilities of clients. For user layers, there will be no UID check.
 
 * Add API for unset_label. Details: Useful for packages that want to leave behind "owned" keys upon uninstall, so they "disown" the keys by unsetting the label on these keys, and buxton will assign a new label for each key, inherited from their respective group labels.
 
