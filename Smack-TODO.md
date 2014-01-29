@@ -4,13 +4,17 @@ This list contains issues (bugs/features) related to Smack integration in Buxton
 
    * Priority: low. Would be nice to include for v1, but not mandatory.
 
-* Disallow set_label in user layers. Details: The UID==0 check in set_label, and set_label in general, only makes sense for system layers, since clients with arbitrary UIDs will be writing to the layers and unprivileged clients cannot set Smack labels. A create_group API should be added instead that is equivalent to set_label, but without any label argument, just the group argument.
+* Disallow set_label in user layers. Details: The UID==0 check in set_label, and set_label in general, only makes sense for system layers, since clients with arbitrary UIDs will be writing to the layers and unprivileged clients cannot set Smack labels. 
 
    * Target: v1
 
 * Need to think of a race-free way to properly check capabilities of clients, instead of checking UID==0.
 
    * Priority: low
+
+* Add API for create_group. Details: This API is equivalent to set_label, but without any label argument, just the group argument. The client label is used for the group label. Privileged clients can only create groups in system layers, and unprivileged clients only in their user layer.
+
+   * Target: v1
 
 * Add API for unset_label. Details: Useful for packages that want to leave behind "owned" keys upon uninstall, so they "disown" the keys by unsetting the label on these keys, and buxton will assign a new floor ("_") label for each respective key. This behavior aligns with Smack's treating of files without labels as having an implicit floor label.
 
@@ -23,8 +27,6 @@ This list contains issues (bugs/features) related to Smack integration in Buxton
 * Correct Smack checks for get_value. Details: We need to check for read access on a group before checking read access for the key.
 
    * Target: v1
-
-* ~~Correct Smack checks for create group. Details: See above discussion for set_label; "create group" is synonymous with set_label from the client's POV, so the same checks apply/do not apply.~~ (Covered by set_label API item)
 
 * Correct Smack checks for set_value. Details: Mostly complete, but need to first check write access on the key's group before proceeding with further Smack checks. The check for the group's existence happens at the same time.
 
