@@ -42,6 +42,8 @@ This list contains issues (bugs/features) related to Smack integration in Buxton
 
    * Target: v1
 
-* ~~Adding a root requirement for setting extended attributes to allow more Smack testing in make check. Details: Not needed in v1, maybe not at all, as long as we cover all Smack rule combinations we care about. Also, this is problematic to support on non-Smack-enabled systems.~~ (Not needed for 1.0)
+* Adding a root requirement for setting extended attributes to allow more Smack testing in make check. Details: Not needed in v1, maybe not at all, as long as we cover all Smack rule combinations we care about. Also, this is problematic to support on non-Smack-enabled systems.
+
+   * Target: v2 minimum
 
 * Add more coverage tests to test/check_smack.c. The big gaps are the inotify test for test/test.load2 and more tests that exercise the rules with "_" subject, and possibly a "User" subject so that the test suite can be run as an unprivileged user in Tizen 3.0.
