@@ -4,7 +4,7 @@ This list contains issues (bugs/features) related to Smack integration in Buxton
 
    * Priority: low. Would be nice to include for v1, but not mandatory.
 
-* Disallow set_label in user layers. Details: The UID==0 check in set_label, and set_label in general, only makes sense for system layers, since clients with arbitrary UIDs will be writing to the layers and unprivileged clients cannot set Smack labels. A create_group API should be added instead that it equivalent to set_label, but without any label argument, just the group argument.
+* Disallow set_label in user layers. Details: The UID==0 check in set_label, and set_label in general, only makes sense for system layers, since clients with arbitrary UIDs will be writing to the layers and unprivileged clients cannot set Smack labels. A create_group API should be added instead that is equivalent to set_label, but without any label argument, just the group argument.
 
    * Target: v1
 
