@@ -2,7 +2,7 @@ This list contains issues (bugs/features) related to Smack integration in Buxton
 
 * Remove "label" field from BuxtonData and treat it as a separate item in the array. Details: The way we are currently handling labels internally in Buxton is really hairy. We should refactor this so that BuxtonDatas do not contain the "label" field, since most clients will/should not care about labels (only privileged clients should care about them, and these won't be common).
 
-   * Priority: low. Would be nice to include for v1, but not mandatory.
+   * Priority: medium. Would be nice to include for v1, but not mandatory.
 
 * Disallow set_label in user layers. Details: The UID==0 check in set_label, and set_label in general, only makes sense for system layers, since clients with arbitrary UIDs will be writing to the layers and unprivileged clients cannot set Smack labels. 
 
