@@ -38,7 +38,7 @@ This list contains issues (bugs/features) related to Smack integration in Buxton
 
 * Smack support for notifications. Details: Might not be needed after all, because individual notifications call get_value... Need to verify and validate.
 
-* Smack support for list keys (by group, layer and all, also be able to display their associated labels). Details: Simple read checks for keys in a group, or keys in groups in layers. Might need some adjustment with the way BuxtonArrays are handled by the daemon, backend, etc. (copying parts of the array, maybe?).
+* Smack support for list keys. Details: Check read access for groups within the given layer, and return a new array containing only the keys within readable groups.
 
    * Target: v1
 
