@@ -24,7 +24,7 @@ This list contains issues (bugs/features) related to Smack integration in Buxton
 
    * Target: v1
 
-* Correct Smack checks for set_value. Details: Mostly complete, but need to first check write access on the key's group before proceeding with further Smack checks. The check for the group's existence happens at the same time.
+* Correct Smack checks for set_value. Details: Mostly complete, but need to first check write access on the key's group before proceeding with further Smack checks. The check for the group's existence happens at the same time. If setting a new key, no further Smack checks are needed.
 
    * Target: v1
 
