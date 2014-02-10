@@ -23,10 +23,12 @@ This list contains issues (bugs/features) related to Smack integration in Buxton
 * Correct Smack checks for get_value. Details: We need to check for read access on a group before checking read access for the key.
 
    * Target: v1
+   * Status: in progress (owner: Patrick)
 
 * Correct Smack checks for set_value. Details: Mostly complete, but need to first check write access on the key's group before proceeding with further Smack checks. The check for the group's existence happens at the same time. If setting a new key, no further Smack checks are needed.
 
    * Target: v1
+   * Status: in progress (owner: Patrick)
 
 * Clean up logic in direct_get_value to avoid multiple Smack checks for the target layer. Details: Simplify code in buxton_direct_get_value() so that we don't need a final buxton_direct_get_value_for_layer() call on the return; we can instead cache the BuxtonData (variable "d") in a separate variable when required, and return it if it's non-NULL, else false.
 
