@@ -6,6 +6,7 @@ This list contains issues (bugs/features) related to Smack integration in Buxton
 
 * Need to think of a race-free way to properly check capabilities of clients, instead of checking UID==0.
 
+   * Target: v2
    * Priority: low
 
 * Add API for create_group. Details: This API is equivalent to set_label, but without any label argument, just the group argument. The client label is used for the group label. Privileged clients can only create groups in system layers, and unprivileged clients only in their user layer.
@@ -32,9 +33,12 @@ This list contains issues (bugs/features) related to Smack integration in Buxton
 
 * Clean up logic in direct_get_value to avoid multiple Smack checks for the target layer. Details: Simplify code in buxton_direct_get_value() so that we don't need a final buxton_direct_get_value_for_layer() call on the return; we can instead cache the BuxtonData (variable "d") in a separate variable when required, and return it if it's non-NULL, else false.
 
+   * Target: would be nice for v1
    * Priority: low
 
 * Smack support for notifications. Details: Might not be needed after all, because individual notifications call get_value... Need to verify and validate.
+
+   * Target: if relevant, v1
 
 * Smack support for list keys. Details: Check read access for groups within the given layer, and return a new array containing only the keys within readable groups.
 
