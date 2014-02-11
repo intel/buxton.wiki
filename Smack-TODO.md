@@ -44,4 +44,11 @@ This list contains issues (bugs/features) related to Smack integration in Buxton
 
    * Target: v2 minimum
 
-* Add more coverage tests to test/check_smack.c. The big gaps are the inotify test for test/test.load2 and more tests that exercise the rules with "_" subject, and possibly a "User" subject so that the test suite can be run as an unprivileged user in Tizen 3.0.
+* Add more coverage tests to test/check_smack.c. Details: The big gaps are the inotify test for test/test.load2 and more tests that exercise the rules with "_" subject, and possibly a "User" subject so that the test suite can be run as an unprivileged user in Tizen 3.0.
+
+   * Target: v1
+
+* Add get_label API. Details: Group labels should be world-readable, so no Smack checks needed there. For labels on keys, we check for read access on the key's group label.
+
+   * Target: v1, might slip
+   * Priority: low
