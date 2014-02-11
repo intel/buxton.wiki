@@ -44,7 +44,7 @@ This list contains issues (bugs/features) related to Smack integration in Buxton
 
    * Target: v1
 
-* Adding a root requirement for setting extended attributes to allow more Smack testing in make check. Details: Not needed in v1, maybe not at all, as long as we cover all Smack rule combinations we care about. Also, this is problematic to support on non-Smack-enabled systems.
+* Adding a root requirement for setting extended attributes to allow more Smack testing in make check. Details: Not needed in v1, maybe not at all, as long as we cover all Smack rule combinations we care about. Also, this is problematic to support on non-Smack-enabled systems. This feature will also be useful for testing other types of clients, e.g. those that connect to bt-daemon via IP sockets, etc.
 
    * Target: v2 minimum
 
