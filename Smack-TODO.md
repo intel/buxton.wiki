@@ -50,5 +50,5 @@ This list contains issues (bugs/features) related to Smack integration in Buxton
 
 * Add get_label API. Details: Group labels should be world-readable, so no Smack checks needed there. For labels on keys, we check for read access on the key's group label.
 
-   * Target: v1, might slip
+   * Target: v1, might slip, since we haven't drafted use cases yet
    * Priority: low
