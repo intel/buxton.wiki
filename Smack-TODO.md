@@ -2,11 +2,7 @@ This list contains issues (bugs/features) related to Smack integration in Buxton
 
 * Add more coverage tests to test/check_smack.c. Details: The big gaps are the inotify test for test/test.load2 and more tests that exercise the rules with "_" subject, and possibly a "User" subject so that the test suite can be run as an unprivileged user in Tizen 3.0.
 
-   * Target: v1
-
-* Smack support for notifications. Details: Might not be needed after all, because individual notifications call get_value... Need to verify and validate.
-
-   * Target: if relevant, v1
+   * Target: v2
 
 * Need to think of a race-free way to properly check capabilities of clients, instead of checking UID==0.
 
